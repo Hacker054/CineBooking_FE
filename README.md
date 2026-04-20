@@ -1,98 +1,82 @@
-🎬 CineBooking - Cinema Booking Application
+# 🎬 CineBooking - Cinema Booking Application
 
-CineBooking là ứng dụng di động đặt vé xem phim hiện đại được xây dựng bằng Flutter. Dự án tập trung vào trải nghiệm người dùng mượt mà, quản lý trạng thái hiệu quả và cấu trúc mã nguồn được tổ chức chặt chẽ theo hướng tính năng (Feature-driven).
+**CineBooking** là ứng dụng di động đặt vé xem phim hiện đại được xây dựng bằng **Flutter**. Dự án tập trung vào trải nghiệm người dùng mượt mà, quản lý trạng thái hiệu quả và cấu trúc mã nguồn chuyên nghiệp.
 
-🚀 Tính năng chính
+---
 
-Authentication: Đăng nhập, đăng ký và quản lý thông tin cá nhân.
+## 🚀 Tính năng chính
 
-Movie Discovery: Xem danh sách phim đang chiếu, sắp chiếu và tìm kiếm phim.
+* **Authentication:** Đăng nhập, đăng ký và bảo mật thông tin.
+* **Movie Discovery:** Khám phá danh sách phim đang chiếu và sắp chiếu.
+* **Cinema Selection:** Tìm rạp chiếu và lịch chiếu theo thời gian thực.
+* **Seat Booking:** Hệ thống chọn ghế trực quan, cập nhật trạng thái tức thì.
+* **Smart Routes:** Điều hướng linh hoạt giữa các màn hình.
 
-Cinema Selection: Tìm kiếm rạp chiếu và lịch chiếu thuận tiện.
+---
 
-Seat Booking: Sơ đồ chọn ghế trực quan theo thời gian thực.
+## 🏗️ Kiến trúc dự án (Project Structure)
 
-Smart Routes: Hệ thống điều hướng tập trung, linh hoạt.
+Dự án được tổ chức theo mô hình **Feature-driven Development** kết hợp **Clean Architecture**:
 
-🏗️ Kiến trúc dự án (Project Structure)
-
-Dự án áp dụng mô hình Feature-driven Development kết hợp Clean Architecture để đảm bảo tính module hóa và dễ bảo trì:
-
+```text
 lib/
 ├── core/                # Dùng chung toàn app
 │   ├── constants/       # Màu sắc, text, config
-│   ├── theme/           # Cấu hình Theme app
-│   ├── utils/           # Các hàm tiện ích (Format tiền, date...)
-│   └── widgets/         # Các Widget dùng lại nhiều nơi
+│   ├── theme/           # Cấu hình Theme (Light/Dark)
+│   ├── utils/           # Hàm tiện ích (Format, Date...)
+│   └── widgets/         # Widget dùng chung (Buttons, TextFields...)
 ├── data/                # Tầng dữ liệu (Data Layer)
-│   ├── models/          # Các đối tượng dữ liệu (Movie, User...)
-│   ├── services/        # Gọi API (Dio, http)
-│   └── repositories/    # Xử lý logic dữ liệu
-├── features/            # Chia theo chức năng (QUAN TRỌNG)
+│   ├── models/          # Khai báo Object (Movie, User...)
+│   ├── services/        # Gọi API (Dio, Http)
+│   └── repositories/    # Xử lý logic dữ liệu thực tế
+├── features/            # Chia theo chức năng (Quan trọng nhất)
 │   ├── home/            # Trang chủ & Danh sách phim
-│   │   ├── screens/
-│   │   ├── widgets/
-│   │   └── providers/
-│   ├── movie/           # Chi tiết phim
-│   ├── booking/         # Đặt vé & Chọn ghế
+│   ├── movie/           # Chi tiết phim & Trailer
+│   ├── booking/         # Quy trình đặt vé & Chọn ghế
 │   └── auth/            # Đăng nhập & Đăng ký
-├── routes/              # Hệ thống điều hướng
+├── routes/              # Quản lý điều hướng tập trung
 │   └── app_routes.dart  # Cấu hình GoRouter / Navigator
-├── app.dart             # Cấu hình MaterialApp chính
-└── main.dart            # Điểm khởi đầu của ứng dụng
+├── app.dart             # Gốc của MaterialApp
+└── main.dart            # Điểm khởi chạy (Entry point)
 
+```
 
-🛠️ Công nghệ sử dụng
+## 🛠️ Công nghệ và Thư viện sử dụng
 
-Framework: Flutter (Channel stable)
+Dự án ưu tiên sử dụng các thư viện phổ biến, có cộng đồng hỗ trợ mạnh mẽ để đảm bảo tính ổn định:
 
-State Management: Provider (hoặc Riverpod/Bloc tùy chọn)
+| Danh mục | Thư viện | Công dụng |
+| :--- | :--- | :--- |
+| **State Management** | `provider` | Quản lý trạng thái ứng dụng tập trung và hiệu quả. |
+| **Networking** | `dio` | Xử lý các yêu cầu HTTP, Interceptors và kết nối API. |
+| **Navigation** | `go_router` | Hệ thống định tuyến (Routing) hiện đại cho Flutter. |
+| **UI Components** | `lucide_icons` | Bộ sưu tập icon hiện đại và tối giản. |
+| **Fonts** | `google_fonts` | Tích hợp các font chữ chuyên nghiệp từ Google. |
+| **Local Storage** | `shared_preferences` | Lưu trữ dữ liệu nhỏ (token, cài đặt người dùng). |
 
-Networking: Dio - Thư viện gọi API mạnh mẽ
+---
 
-Routing: GoRouter - Quản lý điều hướng hiện đại
+## 📥 Hướng dẫn cài đặt và Chạy thử
 
-Icons: Lucide Icons & Font Awesome
+Theo dõi các bước dưới đây để thiết lập dự án trên máy cục bộ của bạn:
 
-📥 Cài đặt và Chạy thử
+### 1. Yêu cầu hệ thống
+* Flutter SDK: `>= 3.19.0`
+* Dart SDK: `>= 3.3.0`
+* Một thiết bị mô phỏng (Emulator) hoặc thiết bị thật (Android/iOS).
 
-1. Yêu cầu hệ thống
+### 2. Các lệnh thực thi
+Mở Terminal tại thư mục bạn muốn lưu dự án và chạy các lệnh sau:
 
-Flutter SDK: >=3.0.0
-
-Dart SDK: >=3.0.0
-
-2. Các bước thực hiện
-
-# Clone dự án về máy
+```bash
+# Bước 1: Sao chép mã nguồn từ GitHub
 git clone [https://github.com/Hacker054/CineBooking_FE.git](https://github.com/Hacker054/CineBooking_FE.git)
 
-# Di chuyển vào thư mục dự án
+# Bước 2: Truy cập vào thư mục dự án
 cd CineBooking_FE
 
-# Cài đặt các thư viện cần thiết
+# Bước 3: Tải về các thư viện (dependencies)
 flutter pub get
 
-# Chạy ứng dụng (đảm bảo đã mở Emulator hoặc kết nối thiết bị thật)
+# Bước 4: Khởi chạy ứng dụng (Debug mode)
 flutter run
-
-
-🤝 Đóng góp (Contribution)
-
-Chúng tôi luôn hoan nghênh mọi sự đóng góp để dự án hoàn thiện hơn!
-
-Fork dự án này.
-
-Tạo một Branch mới (git checkout -b feature/AmazingFeature).
-
-Commit các thay đổi của bạn (git commit -m 'Add some AmazingFeature').
-
-Push lên Branch đó (git push origin feature/AmazingFeature).
-
-Mở một Pull Request.
-
-📄 Giấy phép (License)
-
-Dự án này được phân phối dưới giấy phép MIT. Xem file LICENSE để biết thêm chi tiết.
-
-CineBooking Team - Code with ❤️ and Passion
